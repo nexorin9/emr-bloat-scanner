@@ -1,0 +1,125 @@
+# EMR Bloat Scanner Configuration Example
+# 保存为 .bloat-scanner.yaml 使用
+
+# 通用设置
+settings:
+  # 默认阈值（0-100），检测冗余度的相似度阈值
+  defaultThreshold: 70
+  # 是否区分大小写
+  caseSensitive: false
+  # 是否启用详细日志
+  verbose: false
+  # 是否启用 LLM 辅助分析
+  enableLLM: false
+  # 是否启用交互式模式
+  interactive: false
+
+# 文件处理设置
+fileProcessing:
+  # 最大文件大小（MB），超过则跳过
+  maxFileSize: 20
+  # 并发处理文件数
+  maxConcurrency: 4
+  # 要包含的文件扩展名
+  includePatterns:
+    - "*.txt"
+    - "*.pdf"
+    - "*.html"
+    - "*.htm"
+  # 要排除的文件扩展名或路径
+  excludePatterns:
+    - "node_modules/**"
+    - ".git/**"
+    - "**/node_modules/**"
+    - "**/.git/**"
+
+# 检测规则设置
+detection:
+  # 精确重复检测
+  exactDuplicate:
+    enabled: true
+    minLength: 50
+    threshold: 100
+    action: highlight
+  # 近似重复检测
+  nearDuplicate:
+    enabled: true
+    minLength: 50
+    threshold: 85
+    action: alert
+  # 模板化内容检测
+  templateUsage:
+    enabled: true
+    minLength: 30
+    threshold: 70
+    action: highlight
+  # 超长段落检测
+  longParagraph:
+    enabled: true
+    minLength: 500
+    threshold: 100
+    action: alert
+  # 语义重复检测
+  semanticDuplicate:
+    enabled: false
+    threshold: 80
+    action: alert
+
+# 风险评估设置
+riskAssessment:
+  # 启用风险评估
+  enabled: true
+  # 严重段落权重
+  criticalSectionWeights:
+    死亡记录: 3.0
+    死亡讨论: 3.0
+    手术记录: 2.5
+    首次病程: 2.0
+    病程记录: 1.5
+    查体: 1.5
+    诊断: 1.5
+    治疗: 1.2
+
+# 报告设置
+reporting:
+  # 输出格式（json、html）
+  format: html
+  # 是否包含详细列表
+  includeDetails: true
+  # 是否包含典型样例
+  includeExamples: true
+  # 是否包含每份文档详情
+  includeDocuments: true
+  # 是否美化 JSON 输出
+  prettyPrint: true
+
+# LLM 设置（需要 API key 才能启用）
+llm:
+  # API 提供商（openai、azure）
+  provider: openai
+  # API Base URL
+  baseUrl: "https://api.openai.com/v1"
+  # 模型名称
+  model: gpt-4o-mini
+  # 是否启用 LLM（需要 API key）
+  enabled: false
+  # 最大调用次数
+  maxCalls: 10
+  # 超时时间（秒）
+  timeout: 30
+
+# 规则文件路径
+rules:
+  # 默认规则文件
+  default: "rules/default.yaml"
+  # 自定义规则文件
+  custom: "rules/custom-rules.yaml"
+
+# 输出路径
+output:
+  # 默认输出目录
+  directory: "output"
+  # 输出文件名模板
+  filenamePattern: "report_{timestamp}"
+  # 是否覆盖已存在文件
+  overwrite: false

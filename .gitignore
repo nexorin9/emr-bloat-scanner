@@ -1,0 +1,63 @@
+# Environment variables
+.env
+.env.local
+
+# Dependencies
+node_modules/
+
+# Cache and temp files
+.cache/
+tmp/
+temp/
+
+# Build outputs
+.next/
+dist/
+build/
+coverage/
+
+# Data and logs
+logs/
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Package LOCK files (optional, uncomment if needed)
+# package-lock.json
+
+# Round metadata (avoid committing score.json to project)
+score.json
+
+# Test coverage
+coverage/
+
+# Py cache (if mixing with Python)
+__pycache__/
+*.pyc
+*.pyo
+
+# Assembly files (if mixing with C#)
+obj/
+
+# Logs
+*.log
+
+# npm debug
+npm-debug.log*
+
+# Thumbnails
+.thumbs/
+
+# Local data (user-specific)
+*.local
+
+# Test build artifacts (compiled JS from .test.ts)
+test/*.test.js
+test/**/*.test.js

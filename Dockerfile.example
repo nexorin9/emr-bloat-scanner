@@ -1,0 +1,65 @@
+# EMR Bloat Scanner Dockerfile 示例
+# 使用此文件作为参考，根据您的环境进行调整
+
+# 使用 Node.js 18 LTS 基础镜像
+FROM node:18-alpine
+
+# 设置工作目录
+WORKDIR /app
+
+# 安装依赖
+COPY package*.json ./
+RUN npm ci --only=production
+
+# 复制应用代码
+COPY dist/ ./dist/
+COPY data/ ./data/
+COPY rules/ ./rules/
+
+# 创建非 root 用户（提高安全性）
+RUN addgroup -g 1001 -S nodejs && \
+    adduser -S nodejs -u 1001
+USER nodejs
+
+# 设置入口点
+ENTRYPOINT ["node", "dist/bin/bloat-scan.js"]
+
+# 默认命令
+CMD ["--help"]
+
+# ============== 使用示例 ==============
+
+# 构建镜像
+# docker build -t emr-bloat-scanner:latest -f Dockerfile.example .
+
+# 运行帮助
+# docker run --rm emr-bloat-scanner:latest --help
+
+# 扫描单个文件（需要挂载数据卷）
+# docker run --rm \
+#   -v /path/to/records:/data:ro \
+#   emr-bloat-scanner:latest \
+#   scan -i /data/patient_record.pdf -o /data/report.html
+
+# 扫描目录（带 LLM 支持）
+# docker run --rm \
+#   -e BLOAT_LLM_API_KEY=sk-xxxxx \
+#   -v /path/to/records:/data:ro \
+#   emr-bloat-scanner:latest \
+#   scan -i /data/ -o /data/report.json --include-llm
+
+# 使用自定义规则
+# docker run --rm \
+#   -v /path/to/records:/data:ro \
+#   -v /path/to/rules:/rules:ro \
+#   emr-bloat-scanner:latest \
+#   scan -i /data/ -o /data/report.json -r /rules/custom-rules.yaml
+
+# ============== 生产环境建议 ==============
+
+# 1. 使用多阶段构建减小镜像大小
+# 2. 使用特定版本标签而非 latest
+# 3. 启用 BuildKit 构建缓存
+#   DOCKER_BUILDKIT=1 docker build -t emr-bloat-scanner:latest .
+# 4. 对于敏感环境，考虑使用 distroless 基础镜像
+# 5. 扫描结果建议持久化到命名卷或对象存储

@@ -1,0 +1,52 @@
+{
+  "name": "emr-bloat-scanner",
+  "version": "1.0.0",
+  "description": "EMR Bloat Scanner - Detect over-documentation in electronic medical records",
+  "main": "dist/parser/pdfParser.js",
+  "types": "dist/parser/pdfParser.d.ts",
+  "bin": {
+    "bloat-scan": "dist/bin/bloat-scan.js"
+  },
+  "scripts": {
+    "build": "tsc --build",
+    "start": "node dist/bin/bloat-scan.js",
+    "dev": "ts-node --esm bin/bloat-scan.js",
+    "lint": "eslint src/ --ext .ts",
+    "lint:fix": "eslint src/ --ext .ts --fix",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
+    "clean": "rm -rf dist/ node_modules/"
+  },
+  "keywords": [
+    "emr",
+    "medical-records",
+    "text-analysis",
+    "bloat-detection",
+    "clinical-notes"
+  ],
+  "author": "ChaosForge",
+  "license": "MIT",
+  "dependencies": {
+    "cheerio": "^1.2.0",
+    "commander": "^12.1.0",
+    "js-yaml": "^4.1.1",
+    "pdf-parse": "^2.4.5",
+    "yaml": "^2.8.3"
+  },
+  "ts-node": {
+    "esm": true,
+    "module": "commonjs"
+  },
+  "devDependencies": {
+    "@types/jest": "^30.0.0",
+    "@types/node": "^22.1.0",
+    "@typescript-eslint/eslint-plugin": "^7.10.0",
+    "@typescript-eslint/parser": "^7.10.0",
+    "eslint": "^8.57.0",
+    "jest": "^30.3.0",
+    "ts-jest": "^29.4.6",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.4.5"
+  }
+}
